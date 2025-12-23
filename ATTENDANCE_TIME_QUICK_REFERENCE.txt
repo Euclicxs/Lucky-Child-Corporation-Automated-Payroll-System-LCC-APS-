@@ -1,0 +1,108 @@
+================================================================================
+ATTENDANCE TIME LOGIC - QUICK REFERENCE
+Updated: December 21, 2025
+================================================================================
+
+NEW ATTENDANCE CLASSIFICATION RULES:
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TIME WINDOW          │ STATUS   │ BADGE COLOR │ ICON                        │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Before 8:00 AM       │ Present  │ Green       │ ✓ Check Circle              │
+│ 8:00 AM - 8:30 AM    │ Present  │ Green       │ ✓ Check Circle              │
+│ 8:30 AM - 10:00 AM   │ Late     │ Yellow      │ ⏰ Clock                     │
+│ After 10:00 AM       │ Absent   │ Red         │ ✗ Times Circle              │
+│ No Record            │ Absent   │ Red         │ ✗ Times Circle              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+EXAMPLES:
+
+✓ PRESENT (Green):
+  - Employee scans at 7:45 AM → Present
+  - Employee scans at 8:00 AM → Present
+  - Employee scans at 8:15 AM → Present
+  - Employee scans at 8:30 AM → Present
+
+⚠ LATE (Yellow):
+  - Employee scans at 8:31 AM → Late
+  - Employee scans at 9:00 AM → Late
+  - Employee scans at 9:59 AM → Late
+  - Employee scans at 10:00 AM → Late
+
+✗ ABSENT (Red):
+  - Employee scans at 10:01 AM → Absent
+  - Employee scans at 11:00 AM → Absent
+  - Employee scans at 12:00 PM → Absent
+  - No attendance record → Absent
+
+================================================================================
+AFFECTED SYSTEMS:
+
+1. Admin Dashboard
+   - Statistics cards show correct counts
+   - Attendance list sorted by status
+   - Color-coded badges display correctly
+
+2. Employee Dashboard
+   - Today's status card shows correct classification
+   - Attendance history displays with new logic
+   - Time display remains accurate
+
+3. QR Scanner
+   - Automatically classifies based on scan time
+   - No changes to scanning process
+
+4. Attendance Calendar
+   - Color-coded by status (Green/Yellow/Red)
+   - Reflects new time windows
+
+================================================================================
+DATABASE IMPACT:
+
+✓ No database changes required
+✓ No data migration needed
+✓ All existing records automatically re-evaluated
+✓ Fully backward compatible
+
+================================================================================
+IMPLEMENTATION DETAILS:
+
+File Modified: includes/attendance_status_helper.php
+
+Functions Updated:
+1. getAttendanceStatus() - Individual employee status
+2. getTodayAttendanceStats() - Daily statistics
+3. getAllEmployeesTodayStatus() - Employee list sorting
+
+Time Comparison Logic:
+- Present: time_in >= 08:00:00 AND time_in <= 08:30:00 OR time_in < 08:00:00
+- Late: time_in > 08:30:00 AND time_in <= 10:00:00
+- Absent: time_in > 10:00:00 OR no record
+
+================================================================================
+TESTING CHECKLIST:
+
+□ 7:45 AM scan → Present (Green)
+□ 8:00 AM scan → Present (Green)
+□ 8:15 AM scan → Present (Green)
+□ 8:30 AM scan → Present (Green)
+□ 8:31 AM scan → Late (Yellow)
+□ 9:00 AM scan → Late (Yellow)
+□ 10:00 AM scan → Late (Yellow)
+□ 10:01 AM scan → Absent (Red)
+□ 11:00 AM scan → Absent (Red)
+□ No record → Absent (Red)
+□ Admin dashboard statistics correct
+□ Employee dashboard shows correct status
+□ Attendance calendar colors correct
+
+================================================================================
+DEPLOYMENT:
+
+✓ No downtime required
+✓ No backup needed
+✓ Changes take effect immediately
+✓ No employee notification required
+✓ All existing data preserved
+
+================================================================================

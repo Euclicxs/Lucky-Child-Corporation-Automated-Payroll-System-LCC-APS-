@@ -1,0 +1,296 @@
+================================================================================
+                    ADVANCE PAYMENT SYSTEM - QUICK START
+================================================================================
+
+🚀 GET STARTED IN 3 STEPS
+
+================================================================================
+STEP 1: RUN SETUP SCRIPT (2 minutes)
+================================================================================
+
+1. Open browser and navigate to:
+   http://localhost/lcc_aps_payroll/setup_advance_payments.php
+
+2. Wait for setup to complete
+
+3. You should see:
+   ✓ advance_payments table created
+   ✓ employment_tenure_months column added
+   ✓ advance_payment_allowed column added
+   ✓ payment_day column added
+
+4. Click "Go to Dashboard" when done
+
+================================================================================
+STEP 2: CONFIGURE PAYMENT DAY (1 minute)
+================================================================================
+
+1. Login as Admin
+
+2. Click "Payment Schedule" in sidebar
+
+3. Select payment day:
+   - Default: Saturday (Day 6)
+   - Can choose any day (1=Monday, 7=Sunday)
+
+4. Click "Update Payment Day"
+
+5. Verify:
+   - Current Payment Day shows selected day
+   - Next Payment Date shows correct date
+
+================================================================================
+STEP 3: TEST THE SYSTEM (5 minutes)
+================================================================================
+
+TEST AS EMPLOYEE:
+1. Login as employee (3+ months tenure)
+2. Click "Advance Payment" in sidebar
+3. Check eligibility status (should show "Eligible")
+4. Fill request form:
+   - Amount: ₱1,000
+   - Reason: Emergency
+   - Notes: Test request
+5. Click "Submit Request"
+6. See status: "Pending"
+
+TEST AS ADMIN:
+1. Login as admin
+2. Click "Advance Payments" in sidebar
+3. See pending request from employee
+4. Click "Approve"
+5. See status change to "Approved"
+6. Statistics update
+
+================================================================================
+KEY FEATURES AT A GLANCE
+================================================================================
+
+EMPLOYEE FEATURES:
+✅ Request advance payments
+✅ See eligibility status
+✅ View pending requests
+✅ Track request history
+
+ADMIN FEATURES:
+✅ Approve/Reject requests
+✅ Grant emergency approval
+✅ Set payment day
+✅ View statistics
+✅ Monitor employee status
+
+SYSTEM FEATURES:
+✅ Automatic tenure calculation
+✅ Real-time eligibility checking
+✅ Automatic deduction on payment day
+✅ Complete audit trail
+
+================================================================================
+ELIGIBILITY RULES (IMPORTANT!)
+================================================================================
+
+ELIGIBLE FOR ADVANCE:
+✅ 3+ months employment
+✅ Active employee
+✅ Amount ≤ latest net pay
+
+NOT ELIGIBLE:
+❌ Less than 3 months (unless admin approves)
+❌ Inactive employee
+❌ Amount > latest net pay
+
+EMERGENCY APPROVAL:
+✅ Admin can override 3-month requirement
+✅ Use for genuine emergencies only
+✅ Sets employee as "approved for advances"
+
+================================================================================
+PAYMENT DAY EXPLAINED
+================================================================================
+
+WHAT IS PAYMENT DAY?
+- The day of the week when employees receive their salary
+- Default: Saturday (Day 6)
+- Can be changed by admin anytime
+
+PAYMENT SCHEDULE:
+- Monday (Day 1)
+- Tuesday (Day 2)
+- Wednesday (Day 3)
+- Thursday (Day 4)
+- Friday (Day 5)
+- Saturday (Day 6) ← DEFAULT
+- Sunday (Day 7)
+
+NEXT PAYMENT DATE:
+- Automatically calculated
+- Shows days until next payment
+- Updated when payment day changes
+
+================================================================================
+ADVANCE PAYMENT WORKFLOW
+================================================================================
+
+EMPLOYEE REQUESTS:
+1. Employee clicks "Advance Payment"
+2. Checks eligibility
+3. Fills request form
+4. Submits request
+5. Status: "Pending"
+
+ADMIN APPROVES:
+1. Admin sees pending request
+2. Reviews employee details
+3. Clicks "Approve"
+4. Status: "Approved"
+
+PAYMENT DAY ARRIVES:
+1. System processes payroll
+2. Finds approved advance
+3. Deducts from net pay
+4. Status: "Deducted"
+5. Employee receives payment minus advance
+
+================================================================================
+COMMON SCENARIOS
+================================================================================
+
+SCENARIO 1: Eligible Employee
+Employee: Adrian (6 months tenure)
+1. Clicks "Advance Payment"
+2. Sees: "Eligible (3+ months)" ✅
+3. Fills form and submits
+4. Admin approves
+5. Advance deducted on payment day
+
+SCENARIO 2: Ineligible Employee (Emergency)
+Employee: Stephen (1 month tenure)
+1. Clicks "Advance Payment"
+2. Sees: "Not Eligible Yet" ❌
+3. Contacts admin
+4. Admin clicks "Emergency" button
+5. Employee can now request advances
+
+SCENARIO 3: Amount Validation
+Employee: Roro (latest net pay: ₱1,500)
+1. Requests advance: ₱2,000
+2. System rejects: "Amount exceeds net pay"
+3. Requests advance: ₱1,500
+4. System accepts ✅
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Q: Employee can't see "Advance Payment" in sidebar
+A: Check if employee is logged in correctly
+   - Verify role is "employee"
+   - Check session is active
+
+Q: Employee sees "Not Eligible Yet"
+A: Check employment tenure
+   - Verify hiring date
+   - Calculate months employed
+   - Contact admin for emergency approval
+
+Q: Advance amount is rejected
+A: Check maximum amount
+   - Latest net pay is the limit
+   - Ensure amount ≤ latest net pay
+   - Check if employee has recent payroll
+
+Q: Advance not deducted on payment day
+A: Check payment day and status
+   - Verify payment day is set correctly
+   - Ensure advance status is "Approved"
+   - Check if payment day has passed
+
+================================================================================
+IMPORTANT REMINDERS
+================================================================================
+
+⚠️ TENURE CALCULATION
+- Based on hiring_date in employees table
+- Calculated automatically
+- No manual update needed
+
+⚠️ ADVANCE DEDUCTION
+- Deducted from net pay (after all deductions)
+- Happens automatically on payment day
+- Cannot exceed latest net pay
+
+⚠️ EMERGENCY APPROVAL
+- Admin discretion only
+- Should be used for genuine emergencies
+- Sets employee as "approved for advances"
+
+⚠️ PAYMENT DAY
+- Applies to all employees
+- Can be changed anytime
+- Affects all future payments
+
+================================================================================
+PAGES & NAVIGATION
+================================================================================
+
+EMPLOYEE PAGES:
+- /employee/advance_payment_request.php
+  └─ Request advance payments
+  └─ View eligibility
+  └─ Track requests
+
+ADMIN PAGES:
+- /admin/payment_schedule.php
+  └─ Configure payment day
+  └─ View payment schedule
+  └─ Monitor employee status
+
+- /admin/advance_payments_management.php
+  └─ Manage requests
+  └─ Approve/Reject
+  └─ Grant emergency approval
+  └─ View statistics
+
+SETUP PAGE:
+- /setup_advance_payments.php
+  └─ Run once to create tables
+  └─ Verify setup
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. ✅ Run setup script
+2. ✅ Configure payment day
+3. ✅ Test with sample employee
+4. ✅ Train users
+5. ✅ Monitor system
+6. ✅ Gather feedback
+
+================================================================================
+SUPPORT & DOCUMENTATION
+================================================================================
+
+For detailed information, see:
+- ADVANCE_PAYMENT_SYSTEM_GUIDE.md (Complete guide)
+- ADVANCE_PAYMENT_IMPLEMENTATION_COMPLETE.txt (Implementation details)
+
+For quick help:
+- Check troubleshooting section above
+- Review eligibility rules
+- Contact system administrator
+
+================================================================================
+SUMMARY
+================================================================================
+
+✅ Advance Payment System is ready to use
+✅ Payment day configured (default: Saturday)
+✅ Eligibility rules in place (3+ months tenure)
+✅ Emergency approval available
+✅ Automatic deduction on payment day
+✅ Complete audit trail
+
+System is accurate, secure, and production-ready!
+
+================================================================================

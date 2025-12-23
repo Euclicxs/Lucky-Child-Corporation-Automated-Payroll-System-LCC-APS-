@@ -1,0 +1,303 @@
+================================================================================
+ATTENDANCE STATUS NOTIFICATION SYSTEM - VISUAL GUIDE
+================================================================================
+
+ADMIN DASHBOARD - TODAY'S ATTENDANCE STATUS SECTION
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 📅 Today's Attendance Status - December 21, 2025                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  SUMMARY STATISTICS                                                         │
+│  ┌──────────────┬──────────────┬──────────────┬──────────────┬──────────────┐
+│  │   Present    │     Late     │    Absent    │   On Leave   │ Total Active │
+│  │      5       │      2       │      1       │      1       │      9       │
+│  │  On time     │ Arrived late │  No record   │  Approved    │  Employees   │
+│  └──────────────┴──────────────┴──────────────┴──────────────┴──────────────┘
+│
+│  EMPLOYEE ATTENDANCE TABLE
+│  ┌──────────────┬──────────────┬──────────────┬──────────────┬──────────────┐
+│  │  Employee    │    Status    │   Time In    │   Time Out   │   Details    │
+│  ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
+│  │ EMP001       │ ✓ Present    │ 07:45 AM     │ 17:30 PM     │ On time      │
+│  │ John Doe     │              │              │              │              │
+│  ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
+│  │ EMP002       │ ⏰ Late      │ 08:30 AM     │ 17:45 PM     │ Arrived late │
+│  │ Jane Smith   │              │              │              │              │
+│  ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
+│  │ EMP003       │ ✗ Absent     │ -            │ -            │ No record    │
+│  │ Bob Johnson  │              │              │              │              │
+│  ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
+│  │ EMP004       │ 📅 On Leave  │ -            │ -            │ Approved     │
+│  │ Alice Brown  │              │              │              │              │
+│  └──────────────┴──────────────┴──────────────┴──────────────┴──────────────┘
+│
+└─────────────────────────────────────────────────────────────────────────────┘
+
+STATUS BADGE COLORS:
+🟢 GREEN (bg-success)   = Present - On time
+🟡 YELLOW (bg-warning)  = Late - Arrived after 8:00 AM
+🔴 RED (bg-danger)      = Absent - No attendance record
+🔵 BLUE (bg-info)       = On Leave - Approved leave request
+
+================================================================================
+EMPLOYEE DASHBOARD - TODAY'S STATUS CARD
+================================================================================
+
+PRESENT (ON TIME)
+┌─────────────────────────────────────────┐
+│ 🟢 Today's Status                       │
+│                                         │
+│ Present                                 │
+│ On time - 07:45 AM                      │
+│                                         │
+│ [✓ Check Circle Icon]                   │
+└─────────────────────────────────────────┘
+
+LATE
+┌─────────────────────────────────────────┐
+│ 🟡 Today's Status                       │
+│                                         │
+│ Late                                    │
+│ Arrived late at 08:30 AM                │
+│                                         │
+│ [⏰ Clock Icon]                          │
+└─────────────────────────────────────────┘
+
+ABSENT
+┌─────────────────────────────────────────┐
+│ 🔴 Today's Status                       │
+│                                         │
+│ Absent                                  │
+│ No attendance record                    │
+│                                         │
+│ [✗ Times Circle Icon]                   │
+└─────────────────────────────────────────┘
+
+ON LEAVE
+┌─────────────────────────────────────────┐
+│ 🔵 Today's Status                       │
+│                                         │
+│ On Leave                                │
+│ Employee is on approved leave           │
+│                                         │
+│ [📅 Calendar Check Icon]                │
+└─────────────────────────────────────────┘
+
+================================================================================
+ATTENDANCE STATUS FLOW DIAGRAM
+================================================================================
+
+                        START: Check Attendance
+                               |
+                               v
+                    Does attendance record exist?
+                        /              \
+                      NO               YES
+                      /                  \
+                     v                    v
+            Check for approved      Compare time_in
+            leave request           with 8:00 AM
+                /    \                  /      \
+              YES    NO            ≤ 8:00    > 8:00
+              /        \            /          \
+             v          v          v            v
+        ON LEAVE    ABSENT     PRESENT        LATE
+        (Blue)      (Red)      (Green)      (Yellow)
+             |          |          |            |
+             v          v          v            v
+        Generate message and badge information
+
+================================================================================
+TIME DISPLAY FORMAT
+================================================================================
+
+All times are displayed in 12-hour format with AM/PM:
+
+Examples:
+- 07:45 AM  (7:45 in the morning)
+- 08:00 AM  (8:00 in the morning - work start time)
+- 08:30 AM  (8:30 in the morning - late)
+- 12:00 PM  (noon)
+- 05:30 PM  (5:30 in the afternoon)
+- 17:30 PM  (5:30 in the afternoon - 24-hour format converted)
+
+================================================================================
+MESSAGE EXAMPLES
+================================================================================
+
+PRESENT (ON TIME):
+✓ "On time - 07:45 AM"
+✓ "On time - 07:30 AM to 17:45 PM"
+✓ "On time - 08:00 AM"
+
+LATE:
+⏰ "Arrived late at 08:30 AM"
+⏰ "Arrived late at 09:15 AM to 17:30 PM"
+⏰ "Arrived late at 08:45 AM"
+
+ABSENT:
+✗ "No attendance record"
+✗ "No attendance record"
+
+ON LEAVE:
+📅 "Employee is on approved leave"
+📅 "Employee is on approved leave"
+
+================================================================================
+ADMIN NOTIFICATION BELL
+================================================================================
+
+The admin notification bell now includes attendance status:
+
+┌─────────────────────────────────────────┐
+│ 🔔 Notifications (15)                   │
+├─────────────────────────────────────────┤
+│                                         │
+│ 🔴 Absent Today (1)                     │
+│ ├─ Bob Johnson (EMP003)                 │
+│                                         │
+│ 🟡 Late Today (2)                       │
+│ ├─ Jane Smith (EMP002) - 08:30 AM       │
+│ ├─ Mike Davis (EMP005) - 08:45 AM       │
+│                                         │
+│ 🟢 Present Today (5)                    │
+│ ├─ John Doe (EMP001) - 07:45 AM         │
+│ ├─ Sarah Wilson (EMP004) - 07:50 AM     │
+│ └─ ... (3 more)                         │
+│                                         │
+│ 📅 On Leave Today (1)                   │
+│ ├─ Alice Brown (EMP006)                 │
+│                                         │
+│ [View All Notifications]                │
+│                                         │
+└─────────────────────────────────────────┘
+
+================================================================================
+QUICK STATS SECTION - EMPLOYEE DASHBOARD
+================================================================================
+
+┌──────────────────┬──────────────────┬──────────────────┬──────────────────┐
+│ 🟢 Today's Status│ This Week        │ A Week Earnings  │ Status           │
+│                  │ Attendance       │                  │                  │
+│ Present          │ 4                │ ₱5,000           │ Active           │
+│ On time -        │ days             │                  │                  │
+│ 07:45 AM         │                  │                  │                  │
+└──────────────────┴──────────────────┴──────────────────┴──────────────────┘
+
+The first card (Today's Status) now shows:
+- Dynamic color based on status
+- Actual status text (Present/Late/Absent/On Leave)
+- Time information
+- Contextual message
+
+================================================================================
+ADMIN DASHBOARD LAYOUT
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ADMIN DASHBOARD                                                             │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│ [Statistics Cards: Total | Active | Inactive | Departments]                │
+│                                                                             │
+│ ┌─────────────────────────────────────────────────────────────────────────┐ │
+│ │ 📅 TODAY'S ATTENDANCE STATUS - December 21, 2025                        │ │
+│ │                                                                         │ │
+│ │ [Summary Cards: Present | Late | Absent | On Leave | Total Active]    │ │
+│ │                                                                         │ │
+│ │ [Employee Attendance Table with 8 employees]                           │ │
+│ └─────────────────────────────────────────────────────────────────────────┘ │
+│                                                                             │
+│ [Charts and other dashboard sections below...]                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+EMPLOYEE DASHBOARD LAYOUT
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ EMPLOYEE DASHBOARD                                                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│ [Notification Bell with pending items]                                     │
+│                                                                             │
+│ ┌──────────────────┬──────────────────┬──────────────────┬──────────────────┐
+│ │ 🟢 Today's Status│ This Week        │ A Week Earnings  │ Status           │
+│ │ Present          │ Attendance       │                  │                  │
+│ │ On time -        │ 4 days           │ ₱5,000           │ Active           │
+│ │ 07:45 AM         │                  │                  │                  │
+│ └──────────────────┴──────────────────┴──────────────────┴──────────────────┘
+│                                                                             │
+│ [Employee Info & QR Code section]                                          │
+│                                                                             │
+│ [Recent Attendance, Payroll, Leave Requests sections below...]             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+COLOR SCHEME REFERENCE
+================================================================================
+
+Bootstrap Color Classes Used:
+
+🟢 bg-success (Green)
+   - RGB: 25, 135, 84
+   - Used for: Present (On Time)
+   - Icon: fa-check-circle
+
+🟡 bg-warning (Yellow)
+   - RGB: 255, 193, 7
+   - Used for: Late
+   - Icon: fa-clock
+
+🔴 bg-danger (Red)
+   - RGB: 220, 53, 69
+   - Used for: Absent
+   - Icon: fa-times-circle
+
+🔵 bg-info (Blue)
+   - RGB: 23, 162, 184
+   - Used for: On Leave
+   - Icon: fa-calendar-check
+
+⚪ bg-light (Light Gray)
+   - Used for: Summary card backgrounds
+   - RGB: 248, 249, 250
+
+================================================================================
+RESPONSIVE DESIGN
+================================================================================
+
+DESKTOP (≥992px):
+- 5 summary cards in one row
+- Full employee table with all columns
+- Optimal spacing and readability
+
+TABLET (768px - 991px):
+- Summary cards may wrap to 2-3 rows
+- Table remains fully visible
+- Slightly reduced font sizes
+
+MOBILE (<768px):
+- Summary cards stack vertically
+- Table becomes scrollable horizontally
+- Optimized for touch interaction
+- Readable on small screens
+
+================================================================================
+ACCESSIBILITY FEATURES
+================================================================================
+
+✓ Color-coded badges with text labels (not just color)
+✓ Font Awesome icons for visual clarity
+✓ Semantic HTML structure
+✓ Proper heading hierarchy
+✓ Alt text for icons
+✓ Sufficient color contrast
+✓ Keyboard navigation support
+✓ Screen reader friendly
+
+================================================================================

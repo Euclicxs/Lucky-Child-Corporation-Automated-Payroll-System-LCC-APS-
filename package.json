@@ -1,0 +1,25 @@
+{
+  "name": "lcc-aps-face-encoding",
+  "version": "1.0.0",
+  "description": "Face encoding generator for LCC APS attendance system",
+  "main": "face-encoding-generator.js",
+  "scripts": {
+    "generate-encodings": "node face-encoding-generator.js",
+    "start": "node face-encoding-generator.js"
+  },
+  "keywords": [
+    "face-recognition",
+    "attendance",
+    "face-api"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@vladmandic/face-api": "^1.7.13",
+    "canvas": "^2.11.2",
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.1",
+    "mysql2": "^3.6.5"
+  },
+  "devDependencies": {}
+}

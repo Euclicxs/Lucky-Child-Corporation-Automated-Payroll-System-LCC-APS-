@@ -1,0 +1,244 @@
+================================================================================
+ATTENDANCE STATUS NOTIFICATION SYSTEM - QUICK REFERENCE
+================================================================================
+
+WHAT'S NEW:
+✓ Real-time attendance status notifications on both dashboards
+✓ Accurate Present/Late/Absent/On Leave tracking
+✓ Color-coded status indicators
+✓ Detailed time-in/time-out information
+✓ Admin can see all employees' attendance at a glance
+✓ Employees see their own status with details
+
+================================================================================
+ADMIN DASHBOARD FEATURES
+================================================================================
+
+Location: Admin Dashboard (admin/dashboard.php)
+Section: "Today's Attendance Status"
+
+SUMMARY CARDS (5 columns):
+┌─────────────────────────────────────────────────────────────────────────┐
+│ Present  │  Late  │  Absent  │  On Leave  │  Total Active              │
+│    5     │   2    │    1     │     1      │       9                    │
+└─────────────────────────────────────────────────────────────────────────┘
+
+EMPLOYEE TABLE:
+Shows up to 8 employees with:
+- Employee Code & Name
+- Status Badge (color-coded)
+- Time In (with late indicator)
+- Time Out (if clocked out)
+- Detailed Message
+
+STATUS COLORS:
+🟢 Green  = Present (on time)
+🟡 Yellow = Late
+🔴 Red    = Absent
+🔵 Blue   = On Leave
+
+EXAMPLE MESSAGES:
+- "On time - 07:45 AM"
+- "Arrived late at 08:30 AM"
+- "No attendance record"
+- "Employee is on approved leave"
+
+================================================================================
+EMPLOYEE DASHBOARD FEATURES
+================================================================================
+
+Location: Employee Dashboard (employee/dashboard.php)
+Section: "Today's Status" Card (First card in Quick Stats)
+
+DYNAMIC STATUS CARD:
+┌──────────────────────────────────┐
+│ Today's Status                   │
+│ Present                          │
+│ On time - 07:45 AM               │
+│ [Icon]                           │
+└──────────────────────────────────┘
+
+CARD COLOR CHANGES BASED ON STATUS:
+- Green for Present
+- Yellow for Late
+- Red for Absent
+- Blue for On Leave
+
+INFORMATION DISPLAYED:
+- Current status (Present/Late/Absent/On Leave)
+- Time in and time out (if available)
+- Contextual message explaining the status
+
+================================================================================
+HOW IT WORKS
+================================================================================
+
+ATTENDANCE STATUS LOGIC:
+
+1. CHECK FOR ATTENDANCE RECORD
+   ├─ If no record exists
+   │  ├─ Check for approved leave
+   │  ├─ If on leave → Status: "On Leave"
+   │  └─ If no leave → Status: "Absent"
+   └─ If record exists → Continue to step 2
+
+2. COMPARE TIME WITH WORK START TIME (8:00 AM)
+   ├─ If time_in ≤ 8:00 AM → Status: "Present"
+   └─ If time_in > 8:00 AM → Status: "Late"
+
+3. GENERATE MESSAGE
+   ├─ Include exact time in/out
+   ├─ Add late indicator if applicable
+   └─ Provide contextual information
+
+================================================================================
+WORK HOURS
+================================================================================
+
+Work Start Time: 8:00 AM
+- Employees clocking in at or before 8:00 AM = Present (On Time)
+- Employees clocking in after 8:00 AM = Late
+- Employees with no clock-in = Absent (unless on approved leave)
+
+================================================================================
+DATABASE QUERIES
+================================================================================
+
+The system uses these queries to determine status:
+
+PRESENT (On Time):
+SELECT COUNT(*) FROM employees e
+JOIN attendance a ON e.id = a.employee_id
+WHERE e.status = 'Active' AND a.date = TODAY
+AND a.time_in IS NOT NULL AND TIME(a.time_in) <= '08:00:00'
+
+LATE:
+SELECT COUNT(*) FROM employees e
+JOIN attendance a ON e.id = a.employee_id
+WHERE e.status = 'Active' AND a.date = TODAY
+AND a.time_in IS NOT NULL AND TIME(a.time_in) > '08:00:00'
+
+ABSENT:
+Total Active - Present - Late - On Leave
+
+ON LEAVE:
+SELECT COUNT(*) FROM employees e
+JOIN leave_requests lr ON e.id = lr.employee_id
+WHERE e.status = 'Active' AND lr.start_date <= TODAY
+AND lr.end_date >= TODAY AND lr.status = 'Approved'
+
+================================================================================
+FILES INVOLVED
+================================================================================
+
+NEW FILES:
+✓ includes/attendance_status_helper.php
+  - Core functions for status determination
+  - Reusable across the application
+
+MODIFIED FILES:
+✓ admin/dashboard.php
+  - Added attendance status section
+  - Shows summary cards and employee table
+
+✓ employee/dashboard.php
+  - Updated "Today's Status" card
+  - Shows dynamic status with details
+
+================================================================================
+HELPER FUNCTIONS
+================================================================================
+
+1. getTodayAttendanceStatus($pdo, $employeeId)
+   Returns: Array with status, time_in, time_out, is_late, message, badge_class, icon
+   Usage: Get status for a specific employee today
+
+2. getTodayAttendanceStats($pdo)
+   Returns: Array with present, late, absent, on_leave, total_active counts
+   Usage: Get summary statistics for today
+
+3. getAllEmployeesTodayStatus($pdo, $limit)
+   Returns: Array of employees with their status
+   Usage: Get list of all employees with status for display
+
+4. getAttendanceStatus($pdo, $employeeId, $date)
+   Returns: Array with status information for specific date
+   Usage: Get status for any date, not just today
+
+================================================================================
+EXAMPLE USAGE IN CODE
+================================================================================
+
+// Get employee's today status
+$status = getTodayAttendanceStatus($pdo, $employeeId);
+echo $status['status'];        // "Present", "Late", "Absent", "On Leave"
+echo $status['message'];       // "On time - 07:45 AM"
+echo $status['badge_class'];   // "bg-success", "bg-warning", etc.
+echo $status['icon'];          // "fa-check-circle", "fa-clock", etc.
+
+// Get today's statistics
+$stats = getTodayAttendanceStats($pdo);
+echo $stats['present'];        // 5
+echo $stats['late'];           // 2
+echo $stats['absent'];         // 1
+echo $stats['on_leave'];       // 1
+echo $stats['total_active'];   // 9
+
+// Get all employees' status
+$employees = getAllEmployeesTodayStatus($pdo, 10);
+foreach ($employees as $emp) {
+    echo $emp['first_name'] . ': ' . $emp['status'];
+}
+
+================================================================================
+TESTING CHECKLIST
+================================================================================
+
+□ Admin dashboard shows correct attendance counts
+□ Employee dashboard shows accurate personal status
+□ Late employees are correctly identified
+□ On-leave employees are properly categorized
+□ Absent employees are correctly flagged
+□ Time displays are accurate (HH:MM AM/PM format)
+□ Color coding matches status
+□ Messages are contextually appropriate
+□ Works across different dates
+□ Handles edge cases (no records, multiple leaves, etc.)
+□ Refresh shows updated status
+□ Works for all active employees
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Issue: Status shows "Absent" but employee clocked in
+Fix: Check if attendance record has time_in value
+     Verify date format is correct (Y-m-d)
+
+Issue: Status shows "On Leave" but no leave request exists
+Fix: Check leave_requests table for approved requests
+     Verify leave dates include today's date
+
+Issue: Late indicator not showing
+Fix: Verify time_in is after 08:00:00
+     Check timezone settings (should be Asia/Manila)
+
+Issue: Counts don't match
+Fix: Verify employee status is 'Active'
+     Check for duplicate attendance records
+     Verify leave_requests status is 'Approved'
+
+================================================================================
+FUTURE ENHANCEMENTS
+================================================================================
+
+Planned features:
+- Configurable work start time per department
+- Grace period for late arrivals (e.g., 5-minute buffer)
+- Historical attendance trends
+- Automated notifications for late arrivals
+- Attendance reports and analytics
+- Support for shift-based work hours
+- Integration with payroll for late deductions
+
+================================================================================

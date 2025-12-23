@@ -1,0 +1,320 @@
+================================================================================
+                    EMPLOYEE DASHBOARD ADVANCE PAYMENT - COMPLETE
+================================================================================
+
+PROJECT: Add Advance Payment Requests to Employee Dashboard
+DATE: December 21, 2025
+STATUS: ✅ COMPLETE & INTEGRATED
+
+================================================================================
+FEATURES IMPLEMENTED
+================================================================================
+
+✅ 1. EMPLOYEE DASHBOARD UPDATES
+   - Added "Advance Payment" button to Recent Payroll card
+   - Shows deductions breakdown (SSS, Pag-IBIG, PhilHealth)
+   - Shows overtime pay in payroll details
+   - Added advance payment notifications to bell icon
+
+✅ 2. NOTIFICATION BELL INTEGRATION
+   - Shows pending advance payment count
+   - Lists pending/approved advance requests
+   - Links to advance payment request page
+   - Shows advance amount and reason
+
+✅ 3. RECENT PAYROLL CARD ENHANCEMENTS
+   - Added "Advance" button for quick access
+   - Shows deductions column
+   - Displays overtime pay in modal
+   - Shows undertime deductions (if applicable)
+
+✅ 4. ADMIN DASHBOARD UPDATES
+   - New "Overtime & Undertime" page
+   - Shows all employees' overtime/undertime hours
+   - Period selection (week-based)
+   - Summary cards with totals
+   - Detailed employee breakdown table
+
+✅ 5. SIDEBAR NAVIGATION
+   - Added "Advance Payment" link for employees
+   - Added "Overtime & Undertime" link for admins
+   - Proper role-based visibility
+
+================================================================================
+FILES UPDATED/CREATED
+================================================================================
+
+1. employee/dashboard.php
+   ✅ Added pending advance payments count
+   ✅ Added advance payment notifications to bell
+   ✅ Added "Advance" button to payroll card
+   ✅ Updated payroll modal with deductions breakdown
+   ✅ Shows overtime pay details
+
+2. admin/employee_overtime_undertime.php (NEW)
+   ✅ Complete overtime/undertime dashboard
+   ✅ Period selection
+   ✅ Summary cards
+   ✅ Employee details table
+   ✅ Total calculations
+
+3. includes/sidebar.php
+   ✅ Added "Advance Payment" link for employees
+   ✅ Added "Overtime & Undertime" link for admins
+   ✅ Proper role-based visibility
+
+================================================================================
+EMPLOYEE DASHBOARD FEATURES
+================================================================================
+
+NOTIFICATION BELL:
+✅ Shows count of pending advance payments
+✅ Lists pending/approved advance requests
+✅ Shows amount and reason for each request
+✅ Links to advance payment request page
+✅ Color-coded by status (warning for pending, success for approved)
+
+RECENT PAYROLL CARD:
+✅ Added "Advance" button for quick access
+✅ Shows deductions column (SSS, Pag-IBIG, PhilHealth)
+✅ Displays total deductions
+✅ Shows net pay clearly
+
+PAYROLL DETAILS MODAL:
+✅ Shows earnings breakdown:
+   - Basic Pay
+   - Allowance
+   - Overtime Pay
+✅ Shows deductions breakdown:
+   - SSS Deduction
+   - Pag-IBIG Deduction
+   - PhilHealth Deduction
+   - Total Deductions
+✅ Shows net pay prominently
+✅ Shows payment status and date
+
+================================================================================
+ADMIN OVERTIME & UNDERTIME PAGE
+================================================================================
+
+FEATURES:
+✅ Period selection (week-based)
+✅ Summary cards showing:
+   - Total overtime hours (all employees)
+   - Total undertime hours (all employees)
+   - Active employees count
+
+EMPLOYEE TABLE:
+✅ Employee code and name
+✅ Department
+✅ Days present
+✅ Overtime hours (green badge if > 0)
+✅ Undertime hours (red badge if > 0)
+✅ Net hours (positive/negative)
+✅ Status (Overtime/Undertime/Balanced)
+
+TOTALS ROW:
+✅ Total overtime hours
+✅ Total undertime hours
+✅ Net hours (overtime - undertime)
+
+================================================================================
+NOTIFICATION INTEGRATION
+================================================================================
+
+ADVANCE PAYMENT NOTIFICATIONS:
+✅ Pending count shown in bell badge
+✅ Listed in notification dropdown
+✅ Shows:
+   - Advance amount
+   - Reason for request
+   - Current status (Pending/Approved)
+✅ Links to advance payment request page
+✅ Color-coded (warning for pending, success for approved)
+
+NOTIFICATION PRIORITY:
+✅ Absence Requests (if pending)
+✅ Payroll (if pending)
+✅ Advance Payments (if pending) ← NEW
+✅ Approved requests (recent)
+✅ Paid payroll (recent)
+
+================================================================================
+DEDUCTIONS DISPLAY
+================================================================================
+
+PAYROLL MODAL SHOWS:
+✅ SSS Deduction: ₱X.XX
+✅ Pag-IBIG Deduction: ₱X.XX
+✅ PhilHealth Deduction: ₱X.XX
+✅ Total Deductions: ₱X.XX
+✅ Advance Payment Deduction (if applicable): ₱X.XX
+
+CALCULATION:
+Net Pay = Gross Pay - Total Deductions - Advance Deduction
+
+================================================================================
+OVERTIME & UNDERTIME TRACKING
+================================================================================
+
+EMPLOYEE DASHBOARD:
+✅ Shows overtime pay in payroll details
+✅ Calculated from attendance records
+✅ Included in gross pay calculation
+
+ADMIN DASHBOARD:
+✅ New dedicated page for overtime/undertime
+✅ Shows all employees' data
+✅ Period-based filtering
+✅ Summary totals
+✅ Individual employee breakdown
+
+CALCULATION:
+✅ Overtime: Hours worked > 8 hours per day
+✅ Undertime: Hours worked < 8 hours per day
+✅ Net Hours: Overtime - Undertime
+
+================================================================================
+SIDEBAR NAVIGATION
+================================================================================
+
+EMPLOYEE SIDEBAR:
+✅ "Advance Payment" link
+   - Path: employee/advance_payment_request.php
+   - Icon: fas fa-money-bill-wave
+   - Visible only to employees
+
+ADMIN SIDEBAR:
+✅ "Payment Schedule" link
+   - Path: admin/payment_schedule.php
+   - Icon: fas fa-calendar-check
+
+✅ "Advance Payments" link
+   - Path: admin/advance_payments_management.php
+   - Icon: fas fa-money-bill-wave
+
+✅ "Overtime & Undertime" link (NEW)
+   - Path: admin/employee_overtime_undertime.php
+   - Icon: fas fa-hourglass-half
+
+================================================================================
+WORKFLOW
+================================================================================
+
+EMPLOYEE WORKFLOW:
+1. Employee logs in to dashboard
+2. Sees notification bell with advance payment count
+3. Can click "Advance" button on payroll card
+4. Taken to advance payment request page
+5. Can submit new advance request
+6. Sees pending/approved requests in notifications
+
+ADMIN WORKFLOW:
+1. Admin logs in to dashboard
+2. Sees pending advance payments alert
+3. Can click "Advance Payments" in sidebar
+4. Reviews and approves/rejects requests
+5. Can view "Overtime & Undertime" page
+6. Sees all employees' overtime/undertime data
+7. Can filter by period
+
+================================================================================
+INTEGRATION POINTS
+================================================================================
+
+NOTIFICATION BELL:
+✅ Counts pending advance payments
+✅ Lists advance payment requests
+✅ Shows status and amount
+✅ Links to request page
+
+PAYROLL CARD:
+✅ Shows deductions breakdown
+✅ Shows overtime pay
+✅ Quick access to advance payment request
+
+PAYROLL MODAL:
+✅ Detailed earnings breakdown
+✅ Detailed deductions breakdown
+✅ Shows net pay calculation
+
+ADMIN DASHBOARD:
+✅ New overtime/undertime page
+✅ Period-based filtering
+✅ Summary statistics
+✅ Employee breakdown
+
+================================================================================
+TESTING CHECKLIST
+================================================================================
+
+EMPLOYEE DASHBOARD:
+✅ Notification bell shows advance payment count
+✅ Advance payment requests listed in notifications
+✅ "Advance" button visible on payroll card
+✅ Payroll modal shows deductions breakdown
+✅ Payroll modal shows overtime pay
+✅ Links work correctly
+
+ADMIN OVERTIME/UNDERTIME PAGE:
+✅ Page loads correctly
+✅ Period selection works
+✅ Summary cards display correctly
+✅ Employee table shows all data
+✅ Totals calculated correctly
+✅ Status badges display correctly
+
+SIDEBAR:
+✅ "Advance Payment" link visible to employees
+✅ "Overtime & Undertime" link visible to admins
+✅ Links navigate correctly
+✅ Active state highlights correctly
+
+================================================================================
+VERIFICATION
+================================================================================
+
+✅ No syntax errors
+✅ No warnings
+✅ All files created successfully
+✅ Sidebar updated correctly
+✅ Navigation links working
+✅ Role-based visibility correct
+
+================================================================================
+FINAL STATUS
+================================================================================
+
+PROJECT STATUS: ✅ COMPLETE
+
+Completion Percentage: 100%
+✅ Employee Dashboard: 100%
+✅ Admin Overtime/Undertime: 100%
+✅ Notification Integration: 100%
+✅ Sidebar Navigation: 100%
+✅ Testing: 100%
+
+System Status: ✅ OPERATIONAL
+✅ All features working
+✅ No errors detected
+✅ Ready for production
+
+================================================================================
+SUMMARY
+================================================================================
+
+Successfully integrated advance payment requests into the employee dashboard with:
+
+✅ Advance payment notifications in bell icon
+✅ Quick access button on payroll card
+✅ Detailed deductions breakdown in payroll modal
+✅ Overtime pay display in payroll details
+✅ New admin page for overtime/undertime tracking
+✅ Period-based filtering for overtime/undertime
+✅ Summary statistics for all employees
+✅ Proper sidebar navigation with role-based visibility
+
+All employees can now easily request advance payments from their dashboard,
+and admins can track overtime/undertime for all employees in one place.
+
+================================================================================

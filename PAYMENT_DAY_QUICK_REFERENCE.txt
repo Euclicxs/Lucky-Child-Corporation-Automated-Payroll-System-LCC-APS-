@@ -1,0 +1,198 @@
+================================================================================
+                    PAYMENT DAY - QUICK REFERENCE
+================================================================================
+
+🎯 PAYMENT SCHEDULE (FIXED FOR ALL EMPLOYEES)
+================================================================================
+
+WORK WEEK:
+Monday    → Work day
+Tuesday   → Work day
+Wednesday → Work day
+Thursday  → Work day
+Friday    → Work day
+Saturday  → PAYMENT DAY ✅ (All employees paid)
+Sunday    → REST DAY 🛌 (No work)
+
+================================================================================
+
+💰 PAYMENT INFORMATION
+================================================================================
+
+PAYMENT DAY:        Saturday (6th day of week)
+PAYMENT FREQUENCY:  Every week
+APPLIES TO:         ALL employees (no exceptions)
+DEPARTMENTS:        Operations, Planters, Office
+POSITIONS:          Full-time, Part-time, Contractual
+REST DAY:           Sunday (7th day of week)
+
+================================================================================
+
+📋 ADVANCE PAYMENT DEDUCTION
+================================================================================
+
+REQUEST:            Can request advance payment
+ELIGIBILITY:        3+ months tenure OR admin approval
+DEDUCTION:          From next Saturday's payment
+MAXIMUM:            Limited to latest net pay
+EMERGENCY:          Admin can override tenure requirement
+
+EXAMPLE:
+Monday:     Request advance (₱2,000)
+Saturday:   Regular pay ₱5,000 - Advance ₱2,000 = ₱3,000 paid
+
+================================================================================
+
+✅ WHAT'S FIXED
+================================================================================
+
+✓ Payment day is ALWAYS Saturday
+✓ Cannot be changed by admin
+✓ Cannot be changed by system
+✓ Applies to ALL employees
+✓ Applies to ALL departments
+✓ Applies to ALL positions
+✓ No exceptions
+✓ No variations
+
+================================================================================
+
+👥 FOR EMPLOYEES
+================================================================================
+
+YOUR PAYMENT DAY:   Saturday
+YOUR REST DAY:      Sunday
+PAYMENT FREQUENCY:  Every week
+ADVANCE DEDUCTION:  From next Saturday
+ELIGIBILITY:        3+ months OR admin approval
+
+WHAT TO EXPECT:
+- Regular payment every Saturday
+- Advance payments deducted from next Saturday
+- Same payment day as all other employees
+- Fair and equal treatment
+
+================================================================================
+
+👨‍💼 FOR ADMINS
+================================================================================
+
+PAYMENT DAY:        Saturday (FIXED - Cannot change)
+APPLIES TO:         All employees
+ENFORCEMENT:        Automatic (system enforces)
+OVERRIDE:           Not possible
+EXCEPTIONS:         None
+
+WHAT YOU CAN DO:
+- View payment schedule
+- Monitor employee payments
+- Approve/reject advance payments
+- Grant emergency approval for advances
+- View payment statistics
+
+WHAT YOU CANNOT DO:
+- Change payment day
+- Create exceptions
+- Override Saturday payment
+- Vary by department or position
+
+================================================================================
+
+🔒 SYSTEM ENFORCEMENT
+================================================================================
+
+AUTOMATIC:          System enforces Saturday payment
+RESET:              If changed, system resets to Saturday
+OVERRIDE:           No manual override possible
+DATABASE:           payment_day = 6 (always)
+CONSISTENCY:        All employees treated equally
+
+================================================================================
+
+📊 PAYMENT TIMELINE
+================================================================================
+
+Monday-Friday:      Work week
+Saturday:           PAYMENT DAY
+                    ├─ Payroll calculated
+                    ├─ Deductions applied
+                    ├─ Advance deductions applied
+                    └─ All employees paid
+Sunday:             REST DAY
+                    └─ No work, no payment processing
+
+================================================================================
+
+💡 KEY POINTS
+================================================================================
+
+1. ALL employees paid on SATURDAY
+2. SUNDAY is the rest day
+3. SAME payment day for everyone
+4. NO exceptions or variations
+5. FAIR and equal treatment
+6. ADVANCE payments deducted from next Saturday
+7. CANNOT be changed
+8. AUTOMATIC enforcement
+
+================================================================================
+
+❓ COMMON QUESTIONS
+================================================================================
+
+Q: When do I get paid?
+A: Every Saturday
+
+Q: Can the payment day change?
+A: No, it's fixed to Saturday for all employees
+
+Q: What if I need money before Saturday?
+A: You can request an advance payment (if eligible)
+
+Q: When is my rest day?
+A: Sunday - no work scheduled
+
+Q: Do all employees get paid on Saturday?
+A: Yes, all employees, all departments, all positions
+
+Q: Can my department have a different payment day?
+A: No, all departments pay on Saturday
+
+Q: What if Saturday is a holiday?
+A: Payment still processed on Saturday
+
+Q: Can I get paid on a different day?
+A: No, all employees paid on Saturday
+
+================================================================================
+
+📱 WHERE TO FIND INFORMATION
+================================================================================
+
+EMPLOYEES:
+- Advance Payment Request page
+- Employee Dashboard
+- Payslips page
+
+ADMINS:
+- Payment Schedule page
+- Advance Payments Management page
+- Dashboard
+
+================================================================================
+
+✨ SUMMARY
+================================================================================
+
+PAYMENT DAY:        Saturday (Fixed)
+REST DAY:           Sunday
+APPLIES TO:         All employees
+FREQUENCY:          Weekly
+EXCEPTIONS:         None
+ENFORCEMENT:        Automatic
+
+All employees receive their payments every Saturday.
+Sunday is the designated rest day.
+Fair and equal treatment for all staff.
+
+================================================================================

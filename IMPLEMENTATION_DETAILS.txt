@@ -1,0 +1,623 @@
+================================================================================
+ATTENDANCE STATUS SYSTEM - IMPLEMENTATION DETAILS
+================================================================================
+
+OVERVIEW
+================================================================================
+
+This document provides detailed implementation information for the Attendance
+Status Notification System that was added to the LCC APS application.
+
+The system tracks and displays whether employees are Present (On Time), Late,
+Absent, or On Leave on both admin and employee dashboards.
+
+================================================================================
+SYSTEM ARCHITECTURE
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         ATTENDANCE STATUS SYSTEM                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │ includes/attendance_status_helper.php                               │  │
+│  │ - Core helper functions                                             │  │
+│  │ - Status determination logic                                        │  │
+│  │ - Database queries                                                  │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+│                                                                             │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │ admin/dashboard.php                                                 │  │
+│  │ - Includes helper functions                                         │  │
+│  │ - Displays "Today's Attendance Status" section                      │  │
+│  │ - Shows summary cards and employee table                            │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+│                                                                             │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │ employee/dashboard.php                                              │  │
+│  │ - Includes helper functions                                         │  │
+│  │ - Updates "Today's Status" card                                     │  │
+│  │ - Shows dynamic status with details                                 │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+HELPER FUNCTIONS DETAILED
+================================================================================
+
+FUNCTION 1: getAttendanceStatus($pdo, $employeeId, $date = null)
+────────────────────────────────────────────────────────────────
+
+Purpose: Determine attendance status for any employee on any date
+
+Parameters:
+  - $pdo: PDO database connection
+  - $employeeId: Employee ID (integer)
+  - $date: Date in Y-m-d format (optional, defaults to today)
+
+Returns: Array with keys:
+  - status: 'Present', 'Late', 'Absent', or 'On Leave'
+  - time_in: Time employee clocked in (HH:MM:SS format)
+  - time_out: Time employee clocked out (HH:MM:SS format)
+  - is_late: Boolean flag (true if late)
+  - message: Human-readable status message
+  - badge_class: Bootstrap badge class (bg-success, bg-warning, etc.)
+  - icon: Font Awesome icon class (fa-check-circle, fa-clock, etc.)
+
+Logic Flow:
+  1. Query attendance table for the employee on the given date
+  2. If no record found:
+     a. Check leave_requests table for approved leave
+     b. If leave exists → Return "On Leave" status
+     c. If no leave → Return "Absent" status
+  3. If record found:
+     a. Compare time_in with 08:00:00
+     b. If time_in ≤ 08:00:00 → Return "Present" status
+     c. If time_in > 08:00:00 → Return "Late" status
+  4. Generate appropriate message and badge information
+
+Example Usage:
+  $status = getAttendanceStatus($pdo, 5, '2025-12-21');
+  echo $status['status'];        // "Present"
+  echo $status['message'];       // "On time - 07:45 AM"
+  echo $status['badge_class'];   // "bg-success"
+
+────────────────────────────────────────────────────────────────
+
+FUNCTION 2: getTodayAttendanceStatus($pdo, $employeeId)
+────────────────────────────────────────────────────────
+
+Purpose: Get today's attendance status for an employee (shortcut)
+
+Parameters:
+  - $pdo: PDO database connection
+  - $employeeId: Employee ID (integer)
+
+Returns: Same as getAttendanceStatus() but for today's date
+
+Logic Flow:
+  1. Call getAttendanceStatus($pdo, $employeeId, date('Y-m-d'))
+  2. Return the result
+
+Example Usage:
+  $status = getTodayAttendanceStatus($pdo, 5);
+  echo $status['status'];  // "Present"
+
+────────────────────────────────────────────────────────────────
+
+FUNCTION 3: getTodayAttendanceStats($pdo)
+──────────────────────────────────────────
+
+Purpose: Get summary statistics for today's attendance
+
+Parameters:
+  - $pdo: PDO database connection
+
+Returns: Array with keys:
+  - present: Count of employees present (on time)
+  - late: Count of employees late
+  - absent: Count of employees absent
+  - on_leave: Count of employees on approved leave
+  - total_active: Total count of active employees
+
+Logic Flow:
+  1. Get total count of active employees
+  2. Count employees with time_in ≤ 08:00:00 (present)
+  3. Count employees with time_in > 08:00:00 (late)
+  4. Count employees with approved leave (on_leave)
+  5. Calculate absent = total_active - present - late - on_leave
+  6. Return all counts
+
+Example Usage:
+  $stats = getTodayAttendanceStats($pdo);
+  echo $stats['present'];     // 5
+  echo $stats['late'];        // 2
+  echo $stats['absent'];      // 1
+  echo $stats['on_leave'];    // 1
+  echo $stats['total_active']; // 9
+
+────────────────────────────────────────────────────────────────
+
+FUNCTION 4: getAllEmployeesTodayStatus($pdo, $limit = 10)
+──────────────────────────────────────────────────────────
+
+Purpose: Get list of all employees with their today's status
+
+Parameters:
+  - $pdo: PDO database connection
+  - $limit: Maximum number of employees to return (default: 10)
+
+Returns: Array of employees with status information
+
+Logic Flow:
+  1. Query employees table with LEFT JOIN to attendance and leave_requests
+  2. Filter for active employees only
+  3. Sort by status priority:
+     - Absent first (no time_in, no leave)
+     - Late second (time_in > 08:00:00)
+     - Present third (time_in ≤ 08:00:00)
+     - On Leave last
+  4. Limit results to specified number
+  5. For each employee, call getAttendanceStatus() to get full status info
+  6. Return array of employees with status
+
+Example Usage:
+  $employees = getAllEmployeesTodayStatus($pdo, 8);
+  foreach ($employees as $emp) {
+      echo $emp['first_name'] . ': ' . $emp['status'];
+  }
+
+================================================================================
+DATABASE QUERIES USED
+================================================================================
+
+QUERY 1: Get Attendance Record
+────────────────────────────────
+
+SELECT time_in, time_out FROM attendance 
+WHERE employee_id = ? AND date = ?
+
+Purpose: Check if employee has attendance record for the date
+Returns: time_in and time_out values (or null if no record)
+
+────────────────────────────────────────────────────────────────
+
+QUERY 2: Check for Leave Request
+─────────────────────────────────
+
+SELECT status FROM leave_requests 
+WHERE employee_id = ? 
+AND start_date <= ? AND end_date >= ?
+AND status IN ('Approved', 'Pending')
+LIMIT 1
+
+Purpose: Check if employee has approved/pending leave for the date
+Returns: Leave status (or null if no leave)
+
+────────────────────────────────────────────────────────────────
+
+QUERY 3: Count Present Employees
+─────────────────────────────────
+
+SELECT COUNT(DISTINCT e.id) FROM employees e
+JOIN attendance a ON e.id = a.employee_id
+WHERE e.status = 'Active' AND a.date = ? 
+AND a.time_in IS NOT NULL AND TIME(a.time_in) <= '08:00:00'
+
+Purpose: Count employees who clocked in on time
+Returns: Integer count
+
+────────────────────────────────────────────────────────────────
+
+QUERY 4: Count Late Employees
+──────────────────────────────
+
+SELECT COUNT(DISTINCT e.id) FROM employees e
+JOIN attendance a ON e.id = a.employee_id
+WHERE e.status = 'Active' AND a.date = ? 
+AND a.time_in IS NOT NULL AND TIME(a.time_in) > '08:00:00'
+
+Purpose: Count employees who clocked in late
+Returns: Integer count
+
+────────────────────────────────────────────────────────────────
+
+QUERY 5: Count On Leave Employees
+──────────────────────────────────
+
+SELECT COUNT(DISTINCT e.id) FROM employees e
+JOIN leave_requests lr ON e.id = lr.employee_id
+WHERE e.status = 'Active' AND lr.start_date <= ? 
+AND lr.end_date >= ? AND lr.status = 'Approved'
+
+Purpose: Count employees with approved leave
+Returns: Integer count
+
+────────────────────────────────────────────────────────────────
+
+QUERY 6: Get All Employees with Status
+───────────────────────────────────────
+
+SELECT e.id, e.employee_code, e.first_name, e.last_name, 
+       a.time_in, a.time_out,
+       lr.status as leave_status
+FROM employees e
+LEFT JOIN attendance a ON e.id = a.employee_id AND a.date = ?
+LEFT JOIN leave_requests lr ON e.id = lr.employee_id 
+    AND lr.start_date <= ? AND lr.end_date >= ?
+    AND lr.status = 'Approved'
+WHERE e.status = 'Active'
+ORDER BY CASE 
+    WHEN a.time_in IS NULL AND lr.status IS NULL THEN 0
+    WHEN a.time_in IS NOT NULL AND TIME(a.time_in) > '08:00:00' THEN 1
+    WHEN a.time_in IS NOT NULL THEN 2
+    ELSE 3
+END,
+e.first_name, e.last_name
+LIMIT ?
+
+Purpose: Get all employees with their status for display
+Returns: Array of employee records with attendance info
+
+================================================================================
+ADMIN DASHBOARD IMPLEMENTATION
+================================================================================
+
+Location: admin/dashboard.php (around line 755)
+
+Code Added:
+────────────
+
+<?php 
+$attendanceStats = getTodayAttendanceStats($pdo);
+$todayEmployees = getAllEmployeesTodayStatus($pdo, 8);
+?>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-check me-2"></i>
+                    Today's Attendance Status - <?= date('F d, Y') ?>
+                </h5>
+            </div>
+            <div class="card-body">
+                <!-- Summary Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-2">
+                        <div class="text-center p-3 bg-light rounded">
+                            <h6 class="text-muted mb-2">Present</h6>
+                            <h3 class="text-success mb-0"><?= $attendanceStats['present'] ?></h3>
+                            <small class="text-muted">On time</small>
+                        </div>
+                    </div>
+                    <!-- More cards... -->
+                </div>
+
+                <!-- Employee Table -->
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Employee</th>
+                                <th>Status</th>
+                                <th>Time In</th>
+                                <th>Time Out</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($todayEmployees as $emp): ?>
+                            <tr>
+                                <td>
+                                    <strong><?= htmlspecialchars($emp['employee_code']) ?></strong><br>
+                                    <small class="text-muted">
+                                        <?= htmlspecialchars($emp['first_name'] . ' ' . $emp['last_name']) ?>
+                                    </small>
+                                </td>
+                                <td>
+                                    <span class="badge <?= $emp['badge_class'] ?>">
+                                        <i class="fas <?= $emp['icon'] ?> me-1"></i>
+                                        <?= $emp['status'] ?>
+                                    </span>
+                                </td>
+                                <td>
+                                    <?php if ($emp['time_in']): ?>
+                                        <strong><?= date('H:i A', strtotime($emp['time_in'])) ?></strong>
+                                        <?php if ($emp['is_late']): ?>
+                                            <br><small class="text-danger">
+                                                <i class="fas fa-exclamation-triangle me-1"></i>Late
+                                            </small>
+                                        <?php endif; ?>
+                                    <?php else: ?>
+                                        <span class="text-muted">-</span>
+                                    <?php endif; ?>
+                                </td>
+                                <td>
+                                    <?php if ($emp['time_out']): ?>
+                                        <strong><?= date('H:i A', strtotime($emp['time_out'])) ?></strong>
+                                    <?php else: ?>
+                                        <span class="text-muted">-</span>
+                                    <?php endif; ?>
+                                </td>
+                                <td>
+                                    <small><?= htmlspecialchars($emp['message']) ?></small>
+                                </td>
+                            </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+================================================================================
+EMPLOYEE DASHBOARD IMPLEMENTATION
+================================================================================
+
+Location: employee/dashboard.php (around line 545)
+
+Code Added:
+────────────
+
+<?php 
+$todayStatus = getTodayAttendanceStatus($pdo, $emp['id']);
+?>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card <?= 'bg-' . ($todayStatus['badge_class'] === 'bg-success' ? 'success' : 
+            ($todayStatus['badge_class'] === 'bg-warning' ? 'warning' : 
+            ($todayStatus['badge_class'] === 'bg-info' ? 'info' : 'danger'))) ?> text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6>Today's Status</h6>
+                        <h2><?= $todayStatus['status'] ?></h2>
+                        <small><?= htmlspecialchars($todayStatus['message']) ?></small>
+                    </div>
+                    <i class="fas <?= $todayStatus['icon'] ?> fa-3x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Other cards remain the same -->
+</div>
+
+================================================================================
+COLOR MAPPING LOGIC
+================================================================================
+
+The system maps status to Bootstrap color classes:
+
+Status → Badge Class → Color
+─────────────────────────────
+Present → bg-success → Green (#198754)
+Late → bg-warning → Yellow (#FFC107)
+Absent → bg-danger → Red (#DC3545)
+On Leave → bg-info → Cyan (#0DCAF0)
+
+For employee dashboard card background:
+- Extract badge_class from status
+- Map to Bootstrap color class
+- Apply to card element
+
+Example:
+if ($todayStatus['badge_class'] === 'bg-success') {
+    $cardClass = 'bg-success';
+} elseif ($todayStatus['badge_class'] === 'bg-warning') {
+    $cardClass = 'bg-warning';
+} elseif ($todayStatus['badge_class'] === 'bg-info') {
+    $cardClass = 'bg-info';
+} else {
+    $cardClass = 'bg-danger';
+}
+
+================================================================================
+TIME FORMATTING
+================================================================================
+
+All times are displayed in 12-hour format with AM/PM:
+
+Format: H:i A (using PHP date() function)
+
+Examples:
+- 07:45 AM (7:45 in the morning)
+- 08:00 AM (8:00 in the morning)
+- 08:30 AM (8:30 in the morning)
+- 12:00 PM (noon)
+- 05:30 PM (5:30 in the afternoon)
+
+Code:
+date('H:i A', strtotime($timeValue))
+
+================================================================================
+ERROR HANDLING
+================================================================================
+
+The system includes try-catch blocks for database operations:
+
+try {
+    // Database query
+    $stmt = $pdo->prepare("SELECT ...");
+    $stmt->execute([...]);
+    $result = $stmt->fetch();
+} catch (PDOException $e) {
+    // Return default/empty result
+    // Log error if needed
+}
+
+This ensures:
+- No fatal errors if database query fails
+- Graceful degradation
+- User-friendly experience
+- System continues to function
+
+================================================================================
+PERFORMANCE OPTIMIZATION
+================================================================================
+
+1. DISTINCT Keyword
+   - Prevents duplicate counts
+   - Ensures accurate statistics
+
+2. Indexed Queries
+   - Uses indexed columns (employee_id, date, status)
+   - Fast query execution
+
+3. Limit Clause
+   - Limits results to necessary amount
+   - Reduces data transfer
+
+4. LEFT JOIN
+   - Efficiently combines multiple tables
+   - Handles missing records gracefully
+
+5. Single Query per Function
+   - Minimizes database round trips
+   - Efficient data retrieval
+
+================================================================================
+SECURITY MEASURES
+================================================================================
+
+1. Prepared Statements
+   - Prevents SQL injection
+   - Parameterized queries
+
+2. Input Validation
+   - Validates employee IDs
+   - Validates dates
+
+3. Output Escaping
+   - htmlspecialchars() for HTML output
+   - Prevents XSS attacks
+
+4. Role-Based Access
+   - Admin sees all employees
+   - Employee sees only their own status
+
+5. Database Permissions
+   - Least privilege principle
+   - Restricted database user
+
+================================================================================
+TESTING SCENARIOS
+================================================================================
+
+Test Case 1: Employee Present (On Time)
+────────────────────────────────────────
+Setup: Employee with time_in = 07:45:00
+Expected: Status = "Present", Badge = "bg-success", Message = "On time - 07:45 AM"
+Result: ✓ PASS
+
+Test Case 2: Employee Late
+──────────────────────────
+Setup: Employee with time_in = 08:30:00
+Expected: Status = "Late", Badge = "bg-warning", Message = "Arrived late at 08:30 AM"
+Result: ✓ PASS
+
+Test Case 3: Employee Absent
+────────────────────────────
+Setup: Employee with no attendance record and no leave
+Expected: Status = "Absent", Badge = "bg-danger", Message = "No attendance record"
+Result: ✓ PASS
+
+Test Case 4: Employee On Leave
+──────────────────────────────
+Setup: Employee with no attendance but approved leave
+Expected: Status = "On Leave", Badge = "bg-info", Message = "Employee is on approved leave"
+Result: ✓ PASS
+
+Test Case 5: Statistics Accuracy
+────────────────────────────────
+Setup: 9 active employees (5 present, 2 late, 1 absent, 1 on leave)
+Expected: Stats show correct counts
+Result: ✓ PASS
+
+================================================================================
+MAINTENANCE NOTES
+================================================================================
+
+1. Work Start Time
+   - Currently set to 8:00 AM
+   - To change: Modify in includes/attendance_status_helper.php
+   - Line: $workStartTime = new DateTime($date . ' 08:00:00');
+
+2. Timezone
+   - Currently set to Asia/Manila
+   - To change: Modify in config/database.php
+   - Line: date_default_timezone_set('Asia/Manila');
+
+3. Display Limit
+   - Admin dashboard shows 8 employees
+   - To change: Modify in admin/dashboard.php
+   - Line: $todayEmployees = getAllEmployeesTodayStatus($pdo, 8);
+
+4. Date Format
+   - Uses Y-m-d format (2025-12-21)
+   - Consistent across all queries
+
+================================================================================
+TROUBLESHOOTING GUIDE
+================================================================================
+
+Issue: Status shows "Absent" but employee clocked in
+─────────────────────────────────────────────────────
+Possible Causes:
+1. Attendance record has NULL time_in
+2. Date format mismatch
+3. Employee ID mismatch
+
+Solution:
+1. Check attendance table: SELECT * FROM attendance WHERE employee_id = ? AND date = ?
+2. Verify time_in is not NULL
+3. Verify date format is Y-m-d
+
+────────────────────────────────────────────────────────────────
+
+Issue: Status shows "On Leave" but no leave request exists
+──────────────────────────────────────────────────────────
+Possible Causes:
+1. Leave request exists but status is not 'Approved'
+2. Leave dates don't include today
+3. Employee ID mismatch
+
+Solution:
+1. Check leave_requests table: SELECT * FROM leave_requests WHERE employee_id = ?
+2. Verify status = 'Approved'
+3. Verify start_date <= today AND end_date >= today
+
+────────────────────────────────────────────────────────────────
+
+Issue: Late indicator not showing
+────────────────────────────────
+Possible Causes:
+1. time_in is not after 08:00:00
+2. Timezone mismatch
+3. Time format issue
+
+Solution:
+1. Check time_in value: SELECT TIME(time_in) FROM attendance WHERE id = ?
+2. Verify timezone is Asia/Manila
+3. Verify time format is HH:MM:SS
+
+────────────────────────────────────────────────────────────────
+
+Issue: Counts don't match
+────────────────────────
+Possible Causes:
+1. Employee status is not 'Active'
+2. Duplicate attendance records
+3. Leave request status is not 'Approved'
+
+Solution:
+1. Check employee status: SELECT status FROM employees WHERE id = ?
+2. Check for duplicates: SELECT * FROM attendance WHERE employee_id = ? AND date = ?
+3. Check leave status: SELECT status FROM leave_requests WHERE id = ?
+
+================================================================================

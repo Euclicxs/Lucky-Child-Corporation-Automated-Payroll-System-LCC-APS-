@@ -1,0 +1,247 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║              ADVANCE PAYMENT SYSTEM - VISUAL WORKFLOW GUIDE                ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════════
+EMPLOYEE DASHBOARD VIEW
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─ EMPLOYEE DASHBOARD ──────────────────────────────────────────────────────┐
+│                                                                              │
+│  ┌─ Quick Stats ─────────────────────────────────────────────────────────┐ │
+│  │ Today's Status: ✓  | Week Attendance: 5  | Week Earnings: ₱5,000      │ │
+│  └───────────────────────────────────────────────────────────────────────┘ │
+│                                                                              │
+│  ┌─ Recent Payroll ──────────────────────────────────────────────────────┐ │
+│  │ [View All]  [Advance] ← CLICK THIS BUTTON                             │ │
+│  │                                                                         │ │
+│  │ Date        | Gross    | Deductions | Net Pay  | Status                │ │
+│  │ Dec 21, 25  | ₱10,000  | ₱2,000     | ₱8,000   | Paid                  │ │
+│  │ Dec 14, 25  | ₱10,000  | ₱2,000     | ₱8,000   | Paid                  │ │
+│  └───────────────────────────────────────────────────────────────────────┘ │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+WHEN EMPLOYEE CLICKS "ADVANCE" BUTTON:
+
+┌─ ADVANCE PAYMENT MODAL ───────────────────────────────────────────────────┐
+│                                                                              │
+│  Request Advance Payment                                          [X]       │
+│  ─────────────────────────────────────────────────────────────────────     │
+│                                                                              │
+│  Amount (₱)                                                                 │
+│  [_________________]                                                        │
+│  Maximum: ₱8,000 (your latest net pay)                                     │
+│                                                                              │
+│  Reason                                                                     │
+│  [▼ Select reason...]                                                       │
+│    • Emergency                                                              │
+│    • Medical                                                                │
+│    • Family                                                                 │
+│    • Education                                                              │
+│    • Other                                                                  │
+│                                                                              │
+│  Additional Notes (Optional)                                                │
+│  [_________________________________]                                       │
+│  [_________________________________]                                       │
+│  [_________________________________]                                       │
+│                                                                              │
+│  ℹ️ Payment Information:                                                    │
+│  • Payment Day: Every Saturday                                              │
+│  • Rest Day: Every Sunday                                                   │
+│  • Approved advances will be deducted from your next Saturday payment       │
+│                                                                              │
+│  [Cancel]  [Submit Request]                                                │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+AFTER EMPLOYEE SUBMITS:
+
+┌─ SUCCESS MESSAGE ─────────────────────────────────────────────────────────┐
+│                                                                              │
+│  ✓ Advance payment request submitted! Admin will review and notify you.    │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+ADMIN DASHBOARD VIEW
+═══════════════════════════════════════════════════════════════════════════════
+
+BEFORE EMPLOYEE SUBMITS:
+
+┌─ ADMIN DASHBOARD ─────────────────────────────────────────────────────────┐
+│                                                                              │
+│  Dashboard                                                                  │
+│                                                                              │
+│  ┌─ Pending Notifications ───────────────────────────────────────────────┐ │
+│  │                                                                         │ │
+│  │ ⚠️ 2 Pending Leave Requests                                            │ │
+│  │    Employees are waiting for leave approval.                           │ │
+│  │    [Review Requests]  [X]                                              │ │
+│  │                                                                         │ │
+│  │ ℹ️ 1 Pending Payroll                                                   │ │
+│  │    Payroll records are ready to be processed and paid.                 │ │
+│  │    [Process Payroll]  [X]                                              │ │
+│  │                                                                         │ │
+│  └─────────────────────────────────────────────────────────────────────────┘ │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+AFTER EMPLOYEE SUBMITS:
+
+┌─ ADMIN DASHBOARD (UPDATED) ───────────────────────────────────────────────┐
+│                                                                              │
+│  Dashboard                                                                  │
+│                                                                              │
+│  ┌─ Pending Notifications ───────────────────────────────────────────────┐ │
+│  │                                                                         │ │
+│  │ ⚠️ 2 Pending Leave Requests                                            │ │
+│  │    Employees are waiting for leave approval.                           │ │
+│  │    [Review Requests]  [X]                                              │ │
+│  │                                                                         │ │
+│  │ ℹ️ 1 Pending Payroll                                                   │ │
+│  │    Payroll records are ready to be processed and paid.                 │ │
+│  │    [Process Payroll]  [X]                                              │ │
+│  │                                                                         │ │
+│  │ ⚠️ 1 Pending Advance Payment Request ← NEW!                            │ │
+│  │    Employees are requesting advance payments. Review and approve/reject.│ │
+│  │    [Review Requests]  [X]                                              │ │
+│  │                                                                         │ │
+│  └─────────────────────────────────────────────────────────────────────────┘ │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+WHEN ADMIN CLICKS "REVIEW REQUESTS":
+
+┌─ ADVANCE PAYMENTS MANAGEMENT PAGE ────────────────────────────────────────┐
+│                                                                              │
+│  Advance Payments Management                                                │
+│                                                                              │
+│  ┌─ Statistics ──────────────────────────────────────────────────────────┐ │
+│  │ Pending: 1  | Approved: 0  | Deducted: 0  | Rejected: 0              │ │
+│  └───────────────────────────────────────────────────────────────────────┘ │
+│                                                                              │
+│  [Pending] [Approved] [Rejected]                                            │
+│                                                                              │
+│  ┌─ Pending Requests ────────────────────────────────────────────────────┐ │
+│  │                                                                         │ │
+│  │ Employee      | Amount   | Reason    | Tenure | Status  | Requested   │ │
+│  │ EMP001        | ₱2,000   | Emergency | 2 mo   | Pending | Dec 21, 25  │ │
+│  │ John Doe      |          |           |        |         |             │ │
+│  │                                                                         │ │
+│  │ Actions: [Approve Modal] [Reject Modal] [Emergency Modal]              │ │
+│  │                                                                         │ │
+│  └─────────────────────────────────────────────────────────────────────────┘ │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+WHEN ADMIN CLICKS "APPROVE":
+
+┌─ APPROVE MODAL ───────────────────────────────────────────────────────────┐
+│                                                                              │
+│  Approve Advance Payment                                          [X]       │
+│  ─────────────────────────────────────────────────────────────────────     │
+│                                                                              │
+│  Approve advance payment of ₱2,000 for John Doe?                           │
+│                                                                              │
+│  This will be deducted from their next Saturday payment.                    │
+│                                                                              │
+│  [Cancel]  [Approve]                                                        │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+AFTER ADMIN APPROVES:
+
+┌─ SUCCESS MESSAGE ─────────────────────────────────────────────────────────┐
+│                                                                              │
+│  ✓ Advance payment approved                                                │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+REQUEST STATUS CHANGES TO "APPROVED"
+
+═══════════════════════════════════════════════════════════════════════════════
+EMPLOYEE SEES UPDATE
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─ EMPLOYEE DASHBOARD (UPDATED) ────────────────────────────────────────────┐
+│                                                                              │
+│  ┌─ Advance Payment Requests ────────────────────────────────────────────┐ │
+│  │ [History]  [New Request]                                              │ │
+│  │                                                                         │ │
+│  │ Amount   | Reason    | Requested   | Status                            │ │
+│  │ ₱2,000   | Emergency | Dec 21, 25  | ✓ Approved                        │ │
+│  │                                                                         │ │
+│  └─────────────────────────────────────────────────────────────────────────┘ │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+NEXT SATURDAY PAYROLL
+═══════════════════════════════════════════════════════════════════════════════
+
+PAYROLL CALCULATION:
+
+  Gross Pay:              ₱10,000
+  - Deductions:           ₱2,000
+  - Advance Payment:      ₱2,000  ← DEDUCTED HERE
+  ─────────────────────────────────
+  Net Pay:                ₱6,000
+
+EMPLOYEE RECEIVES: ₱6,000 (instead of ₱8,000)
+
+REQUEST STATUS CHANGES TO "DEDUCTED"
+
+═══════════════════════════════════════════════════════════════════════════════
+COMPLETE WORKFLOW SUMMARY
+═══════════════════════════════════════════════════════════════════════════════
+
+STEP 1: EMPLOYEE SUBMITS REQUEST
+  └─ Opens dashboard
+  └─ Clicks "Advance" button
+  └─ Modal form appears
+  └─ Fills amount, reason, notes
+  └─ Clicks "Submit Request"
+  └─ Success message shows
+  └─ Request stored in database (Status: Pending)
+
+STEP 2: ADMIN SEES NOTIFICATION
+  └─ Admin dashboard shows alert
+  └─ Alert shows count of pending requests
+  └─ Admin clicks "Review Requests"
+  └─ Goes to management page
+
+STEP 3: ADMIN REVIEWS AND DECIDES
+  └─ Sees request details
+  └─ Can approve, reject, or emergency approve
+  └─ Clicks appropriate button
+  └─ Modal appears for confirmation
+  └─ Confirms action
+  └─ Request status updated
+
+STEP 4: EMPLOYEE SEES UPDATE
+  └─ Dashboard shows updated status
+  └─ If approved: shows "Approved" badge
+  └─ If rejected: shows "Rejected" badge
+
+STEP 5: DEDUCTION HAPPENS
+  └─ Next Saturday payroll calculated
+  └─ Approved advance deducted from net pay
+  └─ Employee receives reduced payment
+  └─ Request status changes to "Deducted"
+
+═══════════════════════════════════════════════════════════════════════════════
+KEY POINTS
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Form is on dashboard (no separate page)
+✓ Modal opens on same page (no navigation)
+✓ Admin sees notification immediately
+✓ Employees can request regardless of eligibility
+✓ Admin has full control
+✓ Deduction from next Saturday only
+✓ All employees treated equally
+✓ Payment day fixed to Saturday
+✓ Sunday is rest day
+
+═══════════════════════════════════════════════════════════════════════════════
